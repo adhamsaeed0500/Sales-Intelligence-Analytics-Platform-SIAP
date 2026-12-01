@@ -39,10 +39,7 @@ export default [
       ...reactHooks.configs.recommended.rules,
 
       // React Refresh
-      "react-refresh/only-export-components": [
-        "warn",
-        { allowConstantExport: true },
-      ],
+      "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
 
       // Best Practices
       curly: ["error", "all"],
