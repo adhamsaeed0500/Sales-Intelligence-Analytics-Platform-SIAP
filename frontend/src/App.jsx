@@ -6,21 +6,6 @@ import "./App.css";
 
 function App() {
   const [count, setCount] = useState(0);
-  const user = {
-    name: "John Doe",
-    age: 30,
-    email: "john.doe@example.com",
-    phone: "123-456-7890",
-    address: "123 Main St, Anytown, USA",
-    isActive: true,
-    roles: ["admin", "editor"],
-    preferences: { theme: "dark", notifications: true },
-    lastLogin: new Date(),
-    friends: [
-      { name: "Jane Smith", age: 28 },
-      { name: "Mike Johnson", age: 32 },
-    ],
-  };
 
   return (
     <>
