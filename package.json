@@ -2,7 +2,19 @@
   "devDependencies": {
     "@commitlint/cli": "^20.5.3",
     "@commitlint/config-conventional": "^20.5.3",
-    "husky": "^9.1.7"
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
+    "prettier": "^3.10.2"
+  },
+  "lint-staged": {
+    "frontend/src/**/*.{js,jsx}": [
+      "cd frontend && npx eslint --fix",
+      "cd frontend && npx prettier --write"
+    ],
+    "backend/src/**/*.{js,mjs,cjs}": [
+      "cd backend && npx eslint --fix",
+      "cd backend && npx prettier --write"
+    ]
   },
   "scripts": {
     "prepare": "husky"
