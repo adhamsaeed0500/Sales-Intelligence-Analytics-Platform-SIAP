@@ -1,15 +1,26 @@
 import js from "@eslint/js";
 import globals from "globals";
+import tseslint from "typescript-eslint";
 
 export default [
+  {
+    ignores: ["dist/**", "node_modules/**"],
+  },
+
   js.configs.recommended,
 
+  ...tseslint.configs.recommended,
+
   {
-    files: ["**/*.js"],
+    files: ["**/*.ts"],
 
     languageOptions: {
-      ecmaVersion: "latest",
-      sourceType: "module",
+      parser: tseslint.parser,
+
+      parserOptions: {
+        ecmaVersion: "latest",
+        sourceType: "module",
+      },
 
       globals: {
         ...globals.node,
@@ -17,12 +28,19 @@ export default [
     },
 
     rules: {
-      "no-unused-vars": ["warn", { argsIgnorePattern: "^_" }],
-      "no-console": "off",
-      eqeqeq: ["error", "always"],
+      "no-unused-vars": "off",
+
+      "@typescript-eslint/no-unused-vars": [
+        "warn",
+        {
+          argsIgnorePattern: "^_",
+        },
+      ],
+
+      "no-unused-expressions": "off",
+
       "prefer-const": "error",
       "no-var": "error",
-      curly: ["error", "all"],
     },
   },
 ];

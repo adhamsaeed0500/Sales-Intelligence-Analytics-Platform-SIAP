@@ -8,12 +8,12 @@
   },
   "lint-staged": {
     "frontend/src/**/*.{js,jsx}": [
-      "cd frontend && npx eslint --fix",
-      "cd frontend && npx prettier --write"
+      "npm --prefix frontend run lint:fix",
+      "npm --prefix frontend run format"
     ],
-    "backend/src/**/*.{js,mjs,cjs}": [
-      "cd backend && npx eslint --fix",
-      "cd backend && npx prettier --write"
+    "backend/src/**/*.{ts,js,mjs,cjs}": [
+      "npm --prefix backend run lint:fix",
+      "npm --prefix backend run format"
     ]
   },
   "scripts": {
