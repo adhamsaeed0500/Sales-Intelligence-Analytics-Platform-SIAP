@@ -6,7 +6,8 @@ yarn-error.log*
 pnpm-debug.log*
 
 # Build outputs
-dist/
+frontend/dist
+backend/dist
 build/
 .next/
 out/
