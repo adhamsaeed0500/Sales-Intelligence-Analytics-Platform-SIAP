@@ -34,7 +34,7 @@ export class User {
   @Column()
   lastName: string;
 
-  @Column()
+  @Column({ nullable: false })
   email: string;
 
   @Column()
