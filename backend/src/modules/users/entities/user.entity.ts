@@ -7,6 +7,7 @@ import {
   ManyToOne,
   OneToMany,
   PrimaryGeneratedColumn,
+  Unique,
   UpdateDateColumn,
 } from "typeorm";
 import type { Relation } from "typeorm";
@@ -14,6 +15,7 @@ import { Tenant } from "../../tenants/entities/tenant.entity.js";
 import { UserRole } from "../../roles/entities/user-role.entity.js";
 
 @Entity("users")
+@Unique("UQ_users_tenant_email", ["tenantId", "email"])
 @Index("UQ_users_tenant_email", ["tenantId", "email"], { unique: true })
 export class User {
   @PrimaryGeneratedColumn("uuid")
