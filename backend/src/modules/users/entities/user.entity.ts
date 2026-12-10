@@ -2,7 +2,6 @@ import {
   Column,
   CreateDateColumn,
   Entity,
-  Index,
   JoinColumn,
   ManyToOne,
   OneToMany,
@@ -16,7 +15,6 @@ import { UserRole } from "../../roles/entities/user-role.entity.js";
 
 @Entity("users")
 @Unique("UQ_users_tenant_email", ["tenantId", "email"])
-@Index("UQ_users_tenant_email", ["tenantId", "email"], { unique: true })
 export class User {
   @PrimaryGeneratedColumn("uuid")
   id: string;
@@ -44,7 +42,7 @@ export class User {
   isEmailVerified: boolean;
 
   @Column()
-  emailVerificationToken: Text;
+  emailVerificationToken: string;
 
   @Column({ type: "timestamptz" })
   emailVerificationTokenExpiresAt: Date;
