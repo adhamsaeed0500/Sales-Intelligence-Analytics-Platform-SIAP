@@ -40,6 +40,15 @@ export class User {
   @Column()
   passwordHash: string;
 
+  @Column({ default: false, nullable: false })
+  isEmailVerified: boolean;
+
+  @Column()
+  emailVerificationToken: Text;
+
+  @Column({ type: "timestamptz" })
+  emailVerificationTokenExpiresAt: Date;
+
   @Column({ default: true })
   isActive: boolean;
 
