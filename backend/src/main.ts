@@ -2,12 +2,12 @@ import { NestFactory } from "@nestjs/core";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 import { AppModule } from "./app.module.js";
 import { ValidationPipe } from "@nestjs/common/pipes/index.js";
-import { DatabaseExceptionFilter } from "./common/filters/database-exception.filter.js";
+import { HttpExceptionFilter } from "./common/filters/http-exception.filter.js";
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  app.useGlobalFilters(new DatabaseExceptionFilter());
+  app.useGlobalFilters(new HttpExceptionFilter());
 
   app.useGlobalPipes(
     new ValidationPipe({
