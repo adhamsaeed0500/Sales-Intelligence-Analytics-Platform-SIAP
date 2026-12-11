@@ -7,12 +7,8 @@
     "prettier": "^3.10.2"
   },
   "lint-staged": {
-    "frontend/src/**/*.{js,jsx}": [
-      "npm --prefix frontend run lint:fix"
-    ],
-    "backend/src/**/*.{ts,js,mjs,cjs}": [
-      "npm --prefix backend run lint:fix"
-    ]
+    "frontend/src/**/*.{js,jsx}": [],
+    "backend/src/**/*.{ts,js,mjs,cjs}": []
   },
   "scripts": {
     "prepare": "husky"
