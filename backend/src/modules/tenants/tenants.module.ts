@@ -7,5 +7,6 @@ import { TenantService } from "./tenant.service.js";
 @Module({
   imports: [TypeOrmModule.forFeature([Tenant, TenantSetting])],
   providers: [TenantService],
+  exports: [TenantService],
 })
 export class TenantsModule {}

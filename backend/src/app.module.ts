@@ -6,6 +6,7 @@ import { PermissionsModule } from "./modules/permissions/permissions.module.js";
 import { RolesModule } from "./modules/roles/roles.module.js";
 import { UsersModule } from "./modules/users/users.module.js";
 import { AuthModule } from "./modules/auth/auth.module.js";
+import { EmailModule } from "./modules/email/email.module.js";
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
@@ -15,6 +16,7 @@ import { AuthModule } from "./modules/auth/auth.module.js";
     RolesModule,
     TenantsModule,
     PermissionsModule,
+    EmailModule,
   ],
   controllers: [],
   providers: [],
