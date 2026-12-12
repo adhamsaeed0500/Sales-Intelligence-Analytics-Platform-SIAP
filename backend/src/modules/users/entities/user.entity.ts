@@ -47,7 +47,7 @@ export class User {
   @Column({ type: "timestamptz" })
   emailVerificationTokenExpiresAt: Date;
 
-  @Column({ default: true })
+  @Column({ default: false })
   isActive: boolean;
 
   @CreateDateColumn({ type: "timestamptz" })
