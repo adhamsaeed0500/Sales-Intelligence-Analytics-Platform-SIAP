@@ -1,24 +1,24 @@
 import { ConflictException, Injectable } from "@nestjs/common";
 import bcrypt from "bcrypt";
-import { randomBytes } from "node:crypto";
 import { User } from "./entities/user.entity.js";
 import { InjectRepository } from "@nestjs/typeorm";
 import { CreateUserDto } from "./dto/create-user.dto.js";
 import { EntityManager, Repository } from "typeorm";
-
-const PASSWORD_HASH_ROUNDS = 12;
-const EMAIL_VERIFICATION_TOKEN_TTL_MS = 24 * 60 * 60 * 1000;
+import { ConfigService } from "@nestjs/config";
+import { emailverificationTokenExpires } from "../auth/utils/verification-token.util.js";
 
 @Injectable()
 export class UserService {
   constructor(
     @InjectRepository(User)
-    private readonly userRepository: Repository<User>
+    private readonly userRepository: Repository<User>,
+    private readonly configService: ConfigService
   ) {}
 
   async createUser(
     userData: CreateUserDto,
     tenantId: string,
+    emailVerficationToken: string,
     manager?: EntityManager
   ): Promise<User> {
     const repository = manager?.getRepository(User) ?? this.userRepository;
@@ -29,14 +29,21 @@ export class UserService {
       throw new ConflictException("User email already exists in this tenant");
     }
 
+    const emailVerificationTokenExpiresAt = emailverificationTokenExpires(
+      this.configService.getOrThrow<number>("EMAIL_VERIFICATION_TOKEN_TTL_MS")
+    );
+
     const user = repository.create({
       tenantId,
       firstName: userData.firstName.trim(),
       lastName: userData.lastName.trim(),
       email,
-      passwordHash: await bcrypt.hash(userData.password, PASSWORD_HASH_ROUNDS),
-      emailVerificationToken: randomBytes(32).toString("hex"),
-      emailVerificationTokenExpiresAt: new Date(Date.now() + EMAIL_VERIFICATION_TOKEN_TTL_MS),
+      passwordHash: await bcrypt.hash(
+        userData.password,
+        this.configService.getOrThrow<number>("PASSWORD_HASH_ROUNDS")
+      ),
+      emailVerificationToken: emailVerficationToken,
+      emailVerificationTokenExpiresAt: emailVerificationTokenExpiresAt,
     });
 
     return await repository.save(user);
