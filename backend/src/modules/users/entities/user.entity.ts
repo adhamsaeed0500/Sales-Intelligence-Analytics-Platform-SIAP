@@ -26,28 +26,28 @@ export class User {
   @JoinColumn({ name: "tenantId" })
   tenant: Relation<Tenant>;
 
-  @Column()
+  @Column("varchar")
   firstName: string;
 
-  @Column()
+  @Column("varchar")
   lastName: string;
 
-  @Column({ nullable: false })
+  @Column("varchar", { nullable: false })
   email: string;
 
-  @Column()
+  @Column("varchar")
   passwordHash: string;
 
-  @Column({ default: false, nullable: false })
+  @Column("boolean", { default: false, nullable: false })
   isEmailVerified: boolean;
 
-  @Column()
+  @Column("varchar")
   emailVerificationToken: string;
 
   @Column({ type: "timestamptz" })
   emailVerificationTokenExpiresAt: Date;
 
-  @Column({ default: false })
+  @Column("boolean", { default: false })
   isActive: boolean;
 
   @CreateDateColumn({ type: "timestamptz" })

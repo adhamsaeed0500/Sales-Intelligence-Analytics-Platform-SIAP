@@ -24,10 +24,10 @@ export class Tenant {
   @PrimaryGeneratedColumn("uuid")
   id: string;
 
-  @Column()
+  @Column("varchar")
   name: string;
 
-  @Column()
+  @Column("varchar")
   slug: string;
 
   @Column({
