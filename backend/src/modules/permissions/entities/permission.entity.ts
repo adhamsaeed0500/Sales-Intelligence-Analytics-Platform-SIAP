@@ -15,7 +15,7 @@ export class Permission {
   @PrimaryGeneratedColumn("uuid")
   id: string;
 
-  @Column()
+  @Column("varchar")
   name: string;
 
   @Column({ type: "text", nullable: true })

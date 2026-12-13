@@ -31,13 +31,13 @@ export class Role {
   @JoinColumn({ name: "tenantId" })
   tenant: Relation<Tenant | null>;
 
-  @Column()
+  @Column("varchar")
   name: string;
 
   @Column({ type: "text", nullable: true })
   description: string | null;
 
-  @Column({ default: false })
+  @Column("boolean", { default: false })
   isSystemRole: boolean;
 
   @CreateDateColumn({ type: "timestamptz" })

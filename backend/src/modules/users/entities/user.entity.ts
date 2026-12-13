@@ -2,11 +2,11 @@ import {
   Column,
   CreateDateColumn,
   Entity,
-  Index,
   JoinColumn,
   ManyToOne,
   OneToMany,
   PrimaryGeneratedColumn,
+  Unique,
   UpdateDateColumn,
 } from "typeorm";
 import type { Relation } from "typeorm";
@@ -14,7 +14,7 @@ import { Tenant } from "../../tenants/entities/tenant.entity.js";
 import { UserRole } from "../../roles/entities/user-role.entity.js";
 
 @Entity("users")
-@Index("UQ_users_tenant_email", ["tenantId", "email"], { unique: true })
+@Unique("UQ_users_tenant_email", ["tenantId", "email"])
 export class User {
   @PrimaryGeneratedColumn("uuid")
   id: string;
@@ -26,19 +26,28 @@ export class User {
   @JoinColumn({ name: "tenantId" })
   tenant: Relation<Tenant>;
 
-  @Column()
+  @Column("varchar")
   firstName: string;
 
-  @Column()
+  @Column("varchar")
   lastName: string;
 
-  @Column()
+  @Column("varchar", { nullable: false })
   email: string;
 
-  @Column()
+  @Column("varchar")
   passwordHash: string;
 
-  @Column({ default: true })
+  @Column("boolean", { default: false, nullable: false })
+  isEmailVerified: boolean;
+
+  @Column("varchar")
+  emailVerificationToken: string;
+
+  @Column({ type: "timestamptz" })
+  emailVerificationTokenExpiresAt: Date;
+
+  @Column("boolean", { default: false })
   isActive: boolean;
 
   @CreateDateColumn({ type: "timestamptz" })
