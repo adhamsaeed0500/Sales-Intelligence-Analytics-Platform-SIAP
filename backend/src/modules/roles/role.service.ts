@@ -4,6 +4,7 @@ import { Repository } from "typeorm";
 import { User } from "../users/entities/user.entity.js";
 import { Role } from "./entities/role.entity.js";
 import { UserRole as RoleUser, UserRole } from "./entities/user-role.entity.js";
+import { EntityManager } from "typeorm";
 import { SYSTEM_ROLES } from "./system-roles.js";
 
 @Injectable()
@@ -48,12 +49,13 @@ export class RoleService {
       .execute();
   }
 
-  async assignDefaultAdminRoleToUser(userId: string): Promise<UserRole> {
+  async assignDefaultAdminRoleToUser(userId: string, manager?: EntityManager): Promise<UserRole> {
+    const repository = manager?.getRepository(UserRole) ?? this.roleUserRepository;
     const defaultRole = await this.findRoleByName(SYSTEM_ROLES.ADMIN);
     if (!defaultRole) {
       throw new NotFoundException("Default role not found");
     }
-    return this.roleUserRepository.save({
+    return repository.save({
       userId,
       roleId: defaultRole.id,
     });
