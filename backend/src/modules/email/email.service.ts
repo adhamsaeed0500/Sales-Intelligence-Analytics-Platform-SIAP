@@ -25,7 +25,7 @@ export class EmailService {
   async sendEmail(to: string, subject: string, html: string) {
     try {
       const response = await this.resend.emails.send({
-        from: "siap@sales-intelligence.com",
+        from: "onboarding@resend.dev",
         to,
         subject,
         html,

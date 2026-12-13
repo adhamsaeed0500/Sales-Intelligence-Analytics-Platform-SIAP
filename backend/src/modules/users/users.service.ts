@@ -29,19 +29,14 @@ export class UserService {
       throw new ConflictException("User email already exists in this tenant");
     }
 
-    const emailVerificationTokenExpiresAt = emailverificationTokenExpires(
-      this.configService.getOrThrow<number>("EMAIL_VERIFICATION_TOKEN_TTL_MS")
-    );
+    const emailVerificationTokenExpiresAt = emailverificationTokenExpires(24 * 60 * 60 * 1000);
 
     const user = repository.create({
       tenantId,
       firstName: userData.firstName.trim(),
       lastName: userData.lastName.trim(),
       email,
-      passwordHash: await bcrypt.hash(
-        userData.password,
-        this.configService.getOrThrow<number>("PASSWORD_HASH_ROUNDS")
-      ),
+      passwordHash: await bcrypt.hash(userData.password, 10),
       emailVerificationToken: emailVerficationToken,
       emailVerificationTokenExpiresAt: emailVerificationTokenExpiresAt,
     });
